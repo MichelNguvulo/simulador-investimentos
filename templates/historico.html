@@ -1,0 +1,53 @@
+{% extends "_base.html" %}
+{% block title %}Histórico{% endblock %}
+{% block heading %}Histórico de Simulações{% endblock %}
+{% block content %}
+<div class="card glass">
+  <div class="card-body">
+    {% if rows %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>#</th><th>Data</th><th>Inicial</th><th>Aporte</th>
+            <th>Taxa</th><th>Meses</th><th>Investido</th><th>Juros</th>
+            <th>Montante</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.data }}</td>
+            <td>kz {{ "%.2f"|format(row.valor_inicial) }}</td>
+            <td>kz {{ "%.2f"|format(row.aporte_mensal) }}</td>
+            <td>{{ "%.2f"|format(row.taxa_juros) }}%</td>
+            <td>{{ row.tempo_meses }}</td>
+            <td>kz {{ "%.2f"|format(row.total_investido) }}</td>
+            <td>kz {{ "%.2f"|format(row.juros_acumulados) }}</td>
+            <td><strong>kz {{ "%.2f"|format(row.montante_final) }}</strong></td>
+            <td>
+              <a href="{{ url_for('relatorio', sim_id=row.id) }}" class="btn btn-sm btn-outline-success" title="PDF">
+                <i class="bi bi-file-earmark-pdf"></i>
+              </a>
+              <form action="{{ url_for('excluir', sim_id=row.id) }}" method="POST" class="d-inline">
+                <button class="btn btn-sm btn-outline-danger" title="Excluir"
+                        onclick="return confirm('Excluir esta simulação?')">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <div class="text-center text-muted py-5">
+        <i class="bi bi-inbox display-4 d-block mb-2"></i>
+        Nenhuma simulação salva ainda.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

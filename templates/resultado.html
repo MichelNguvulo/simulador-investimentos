@@ -1,0 +1,92 @@
+{% extends "_base.html" %}
+{% block title %}Resultado da Simulação{% endblock %}
+{% block heading %}Resultado da Simulação{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="stat-card stat-blue">
+      <div class="stat-label">Total investido</div>
+      <div class="stat-value">kz {{ "%.2f"|format(r.total_investido) }}</div>
+      <i class="bi bi-wallet2 stat-icon"></i>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card stat-green">
+      <div class="stat-label">Juros acumulados</div>
+      <div class="stat-value">kz {{ "%.2f"|format(r.juros_acumulados) }}</div>
+      <i class="bi bi-cash-coin stat-icon"></i>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card stat-purple">
+      <div class="stat-label">Montante final</div>
+      <div class="stat-value">kz {{ "%.2f"|format(r.montante_final) }}</div>
+      <i class="bi bi-bank stat-icon"></i>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card stat-orange">
+      <div class="stat-label">Lucro</div>
+      <div class="stat-value">{{ "%.2f"|format(r.lucro_percentual) }}%</div>
+      <i class="bi bi-graph-up-arrow stat-icon"></i>
+    </div>
+  </div>
+</div>
+
+<div class="card glass mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="m-0"><i class="bi bi-bar-chart-line"></i> Gráfico de crescimento</h5>
+      <a href="{{ url_for('relatorio', sim_id=sim_id) }}" class="btn btn-outline-success">
+        <i class="bi bi-file-earmark-pdf"></i> Exportar Relatório PDF
+      </a>
+    </div>
+    <img src="{{ url_for('static', filename=grafico) }}" class="img-fluid rounded" alt="Gráfico">
+  </div>
+</div>
+
+<div class="card glass mb-4">
+  <div class="card-body">
+    <h5 class="mb-3"><i class="bi bi-bezier2"></i> Comparação de Cenários</h5>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Cenário</th><th>Total investido</th><th>Juros</th><th>Montante final</th><th>Lucro %</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for nome, c in cenarios.items() %}
+          <tr>
+            <td><strong>{{ nome }}</strong></td>
+            <td>kz {{ "%.2f"|format(c.total_investido) }}</td>
+            <td>kz {{ "%.2f"|format(c.juros_acumulados) }}</td>
+            <td>kz {{ "%.2f"|format(c.montante_final) }}</td>
+            <td>{{ "%.2f"|format(c.lucro_percentual) }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <canvas id="chartCenarios" height="100"></canvas>
+  </div>
+</div>
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary">
+  <i class="bi bi-arrow-left"></i> Nova simulação
+</a>
+<a href="{{ url_for('historico') }}" class="btn btn-primary">
+  <i class="bi bi-clock-history"></i> Ver histórico
+</a>
+
+{% endblock %}
+{% block scripts %}
+<script>
+  const cenarios = {
+    {% for nome, c in cenarios.items() %}
+    "{{ nome }}": {{ c.evolucao | tojson }},
+    {% endfor %}
+  };
+  renderCenarios(cenarios);
+</script>
+{% endblock %}

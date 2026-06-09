@@ -1,0 +1,75 @@
+{% extends "_base.html" %}
+{% block title %}Simulador - Nova Simulação{% endblock %}
+{% block heading %}Nova Simulação{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card glass">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-sliders"></i> Parâmetros</h5>
+        <form id="formSim" method="POST" action="{{ url_for('resultado') }}">
+          <div class="mb-3">
+            <label class="form-label">Valor inicial (kz)</label>
+            <input type="number" step="0.01" min="0" class="form-control" name="valor_inicial" id="valor_inicial" value="1000" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Aporte mensal (kz)</label>
+            <input type="number" step="0.01" min="0" class="form-control" name="aporte_mensal" id="aporte_mensal" value="300" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Taxa de juros mensal (%)</label>
+            <input type="number" step="0.01" min="0.01" class="form-control" name="taxa_juros" id="taxa_juros" value="1" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Tempo (meses)</label>
+            <input type="number" min="1" class="form-control" name="tempo_meses" id="tempo_meses" value="60" required>
+          </div>
+          <div id="erroMsg" class="alert alert-danger d-none"></div>
+          <button type="submit" class="btn btn-success w-100">
+            <i class="bi bi-play-fill"></i> Simular e salvar
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <div class="stat-card stat-blue">
+          <div class="stat-label">Total investido</div>
+          <div class="stat-value" id="cardInvestido">kz 0,00</div>
+          <i class="bi bi-wallet2 stat-icon"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card stat-green">
+          <div class="stat-label">Juros acumulados</div>
+          <div class="stat-value" id="cardJuros">kz 0,00</div>
+          <i class="bi bi-cash-coin stat-icon"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card stat-purple">
+          <div class="stat-label">Montante final</div>
+          <div class="stat-value" id="cardMontante">kz 0,00</div>
+          <i class="bi bi-bank stat-icon"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="card glass mb-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="m-0"><i class="bi bi-graph-up"></i> Pré-visualização em tempo real</h6>
+          <span class="badge bg-primary-subtle text-primary" id="badgeLucro">Lucro: 0%</span>
+        </div>
+        <div class="progress" style="height:10px;">
+          <div id="barraProg" class="progress-bar bg-success" style="width:0%"></div>
+        </div>
+        <canvas id="chartPreview" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
